@@ -4,570 +4,199 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Damjan Crnković — Data Science &amp; ML</title>
-<meta name="description" content="Damjan Crnković — Data Science MSc student at FER Zagreb. Statistical machine learning, time-series and probabilistic forecasting.">
-<meta property="og:title" content="Damjan Crnković — Data Science &amp; ML">
-<meta property="og:description" content="Statistical ML, time series and probabilistic forecasting. Datathon winner, Rector's Award, 2nd of 700+ in the University Trading Tournament.">
+<meta name="description" content="Damjan Crnković — Data Science MSc student at FER Zagreb. Statistical machine learning, time series and probabilistic forecasting.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d12'/%3E%3Cpath d='M4 22 L10 16 L15 19 L21 9 L28 12' stroke='%237cc4ff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#0b0d12; --bg2:#11141b; --card:#141822; --line:#232838;
-  --text:#e7e9ef; --muted:#8e96aa; --accent:#7cc4ff; --accent2:#7cc4ff22;
-  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,"Liberation Mono",monospace;
-  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --bg:#fbfaf7; --card:#ffffff; --line:#e6e3db; --text:#15171d; --muted:#626a79; --accent:#1d63d6;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
-:root[data-theme="light"]{
-  --bg:#fbfaf7; --bg2:#f3f1ec; --card:#ffffff; --line:#e3e0d8;
-  --text:#15171d; --muted:#5f6675; --accent:#1d63d6; --accent2:#1d63d61a;
+:root[data-theme="dark"]{
+  --bg:#0b0d12; --card:#141822; --line:#232838; --text:#e7e9ef; --muted:#8e96aa; --accent:#7cc4ff;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-.mono{font-family:var(--mono)}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
 .muted{color:var(--muted)}
-
-/* nav */
-nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;height:58px}
-.logo{font-family:var(--mono);font-weight:700;text-decoration:none;letter-spacing:.02em}
-.logo span{color:var(--accent)}
-.navlinks{display:flex;gap:18px;margin-left:auto;font-size:14px}
-.navlinks a{text-decoration:none;color:var(--muted)}
-.navlinks a:hover{color:var(--text)}
-.iconbtn{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;height:32px;min-width:32px;padding:0 8px;cursor:pointer;font:13px var(--mono)}
-.iconbtn:hover{border-color:var(--accent)}
-@media (max-width:720px){.navlinks{display:none}.navright{margin-left:auto}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-#sim{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
-.hero .wrap{position:relative;padding:96px 24px 88px;pointer-events:none}
+#sim{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.hero .wrap{position:relative;padding:72px 24px 64px;display:flex;gap:36px;align-items:center;pointer-events:none}
 .hero .wrap > *{pointer-events:auto}
-.status{display:inline-flex;align-items:center;gap:8px;font:13px var(--mono);color:var(--muted);border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:5px 12px;border-radius:99px}
-.dot{width:8px;height:8px;border-radius:50%;background:#3fd18a;box-shadow:0 0 0 3px #3fd18a33}
-h1{font-size:clamp(40px,7vw,72px);line-height:1.02;letter-spacing:-.03em;margin:22px 0 18px;font-weight:750}
-.lede{font-size:clamp(17px,2.2vw,21px);max-width:620px;color:var(--text);margin:0 0 28px}
-.lede em{font-style:normal;color:var(--accent)}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 85%,transparent)}
-.btn:hover{border-color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.btn svg{width:16px;height:16px}
-.simcap{margin-top:42px;font:12px/1.5 var(--mono);color:var(--muted);max-width:520px}
-.simcap b{color:var(--text);font-weight:500}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
-.stat{padding:22px 20px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat .n{font:700 22px var(--mono);color:var(--accent);letter-spacing:-.02em}
-.stat .l{font-size:13.5px;color:var(--muted);line-height:1.4;margin-top:4px}
-@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.photo{position:relative;flex:none;width:168px;height:168px;border-radius:50%;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.photo span{position:absolute;inset:0;display:grid;place-items:center;font:600 44px var(--mono);color:var(--muted)}
+.photo img{position:relative;width:100%;height:100%;object-fit:cover;display:block}
+h1{font-size:clamp(34px,6vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}
+.lede{margin:0 0 20px;font-size:17.5px;max-width:480px}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+.links a{color:var(--accent);text-decoration:none;font-weight:600}
+.links a:hover{text-decoration:underline}
+.toggle{position:absolute;top:16px;right:16px;z-index:2;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
+.cap{position:absolute;right:16px;bottom:10px;font:11.5px var(--mono);color:var(--muted);pointer-events:none}
+@media (max-width:620px){
+  .hero .wrap{flex-direction:column;align-items:flex-start;gap:22px;padding-top:64px}
+  .photo{width:120px;height:120px}
+  .photo span{font-size:32px}
+  .cap{display:none}
+}
 
 /* sections */
-section{padding:84px 0 20px}
-.eyebrow{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
-h2{font-size:30px;letter-spacing:-.02em;margin:0 0 28px;line-height:1.2}
-.about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
-.about p{margin:0 0 14px}
-@media (max-width:760px){.about{grid-template-columns:1fr;gap:24px}}
-.facts{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 18px}
-.facts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
-.facts div:last-child{border-bottom:0}
-.facts dt{color:var(--muted)}
-.facts dd{margin:0;text-align:right}
-
-/* projects */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-@media (max-width:760px){.grid{grid-template-columns:1fr}}
-.card{position:relative;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:22px 22px 18px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.card:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));transform:translateY(-2px)}
-.card .badge{align-self:flex-start;font:12px var(--mono);color:var(--accent);background:var(--accent2);padding:3px 9px;border-radius:6px;margin-bottom:12px}
-.card h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em;line-height:1.3}
-.card p{margin:0 0 14px;color:var(--muted);font-size:15px}
-.formula{font-family:var(--serif);font-size:17px;font-style:italic;background:var(--bg2);border-radius:8px;padding:9px 12px;margin:0 0 14px;overflow-x:auto;white-space:nowrap}
-.formula .hat{position:relative;display:inline-block}
-.formula .hat::after{content:"^";position:absolute;left:.12em;top:-.62em;font-size:.85em;font-style:normal}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.tag{font:12px var(--mono);color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:6px}
-
-/* timeline */
-.tl{border-left:1px solid var(--line);margin-left:6px}
-.item{position:relative;padding:0 0 34px 28px}
-.item::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.item .when{font:13px var(--mono);color:var(--muted)}
-.item h3{margin:2px 0 2px;font-size:18px}
-.item .role{color:var(--accent);font-size:15px;margin-bottom:8px}
-.item ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
-.item li{margin:3px 0}
-
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:760px){.two{grid-template-columns:1fr}}
-.panel{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:22px}
-.panel h3{margin:0 0 4px;font-size:18px}
-.panel ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
-.skillrow{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
-.skillrow:last-child{border-bottom:0}
-.skillrow b{font:500 13px var(--mono);color:var(--muted);padding-top:2px}
-
-.off{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media (max-width:760px){.off{grid-template-columns:1fr}}
-.off .panel .big{font-size:26px;margin-bottom:6px}
-.off .panel p{margin:6px 0 0;color:var(--muted);font-size:15px}
-
-.contact{text-align:center;padding:96px 0 60px}
-.contact h2{font-size:clamp(28px,5vw,44px);margin-bottom:12px}
-.contact p{color:var(--muted);max-width:560px;margin:0 auto 26px}
-.contact .btns{justify-content:center}
-footer{border-top:1px solid var(--line);padding:22px 0;font:12.5px var(--mono);color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-kbd{font:12px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--text)}
-
-/* terminal easter egg */
-#term{position:fixed;inset:auto 16px 16px auto;width:min(560px,calc(100vw - 32px));height:340px;background:#07090d;color:#cfe3ff;border:1px solid #2a3142;border-radius:12px;box-shadow:0 20px 60px #0008;font:13.5px/1.55 var(--mono);display:none;flex-direction:column;z-index:50;overflow:hidden}
-#term.open{display:flex}
-#term .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#10141c;border-bottom:1px solid #2a3142;color:#8e96aa;font-size:12px}
-#term .bar i{width:10px;height:10px;border-radius:50%;display:inline-block;background:#3a4152}
-#term .bar button{margin-left:auto;background:none;border:0;color:#8e96aa;cursor:pointer;font:inherit}
-#out{flex:1;overflow-y:auto;padding:10px 14px;white-space:pre-wrap;word-break:break-word}
-#out .p{color:#7cc4ff}
-#out a{color:#7cc4ff}
-#termin{display:flex;gap:8px;padding:8px 14px 12px}
-#termin span{color:#7cc4ff}
-#cmd{flex:1;background:none;border:0;outline:0;color:#e7e9ef;font:inherit}
+section{padding:52px 0 0}
+h2{font:600 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+p{margin:0 0 12px}
+.entry{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.entry:first-of-type{border-top:0;padding-top:0}
+.entry h3{margin:0;font-size:16.5px}
+.entry .when{font:13px var(--mono);color:var(--muted);white-space:nowrap;padding-top:2px}
+.entry p{grid-column:1 / -1;margin:2px 0 0;color:var(--muted);font-size:15px}
+.badge{font:12px var(--mono);color:var(--accent);white-space:nowrap;padding-top:3px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--muted)}
+footer a{color:var(--accent)}
 </style>
 </head>
 <body>
 
-<nav>
+<header class="hero">
+  <canvas id="sim" aria-hidden="true" title="Click to resample"></canvas>
+  <button class="toggle" id="themebtn" aria-label="Toggle light/dark theme">◐</button>
   <div class="wrap">
-    <a class="logo" href="#top">dc<span>.</span></a>
-    <div class="navlinks">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <div class="navright" style="display:flex;gap:8px">
-      <button class="iconbtn" id="termbtn" title="Open terminal (press ~)" aria-label="Open terminal">&gt;_</button>
-      <button class="iconbtn" id="themebtn" title="Toggle theme" aria-label="Toggle light/dark theme">◐</button>
+    <!-- Photo: put photo.jpg in this folder. Until then the initials are shown. -->
+    <div class="photo"><span>DC</span><img src="photo.jpg" alt="Damjan Crnković" onerror="this.remove()"></div>
+    <div>
+      <h1>Damjan Crnković</h1>
+      <p class="lede">Data Science MSc student at FER Zagreb. I work on statistical machine learning and time-series forecasting, mostly with financial and economic data.</p>
+      <div class="links">
+        <a href="mailto:damjan.crnkovic05@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/damjan-crnkovic" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/damjancrnkovic" target="_blank" rel="noopener">GitHub</a>
+        <a class="cvlink" href="cv.pdf" target="_blank" rel="noopener">CV</a>
+      </div>
     </div>
   </div>
-</nav>
-
-<header class="hero" id="top">
-  <canvas id="sim" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="status"><span class="dot"></span>Open to ML / data science internships · summer 2027 · and hackathon teams</div>
-    <h1>Damjan Crnković</h1>
-    <p class="lede">Data Science MSc student at FER Zagreb. I build <em>statistical and machine-learning models</em> for time series and financial data, and I enjoy competing: datathons, trading tournaments and math contests.</p>
-    <div class="btns">
-      <a class="btn primary cvlink" href="cv.pdf" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>CV (PDF)</a>
-      <a class="btn" href="https://github.com/damjancrnkovic" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/damjan-crnkovic" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-      <a class="btn" href="mailto:damjan.crnkovic05@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
-    </div>
-    <p class="simcap" id="simcap">↳ background: <b>200 Monte Carlo paths of a GARCH(1,1) process</b>, with the median and 50% / 90% bands. Hover to read the quantiles, click to resample.</p>
-  </div>
+  <div class="cap">GARCH(1,1) Monte Carlo · click to resample</div>
 </header>
 
-<div class="stats wrap" style="padding:0">
-  <div class="stat"><div class="n">1st</div><div class="l">Open Data Portal Datathon 2026 (Croatian Ministry)</div></div>
-  <div class="stat"><div class="n">2nd / 700+</div><div class="l">University Trading Tournament, 30+ universities</div></div>
-  <div class="stat"><div class="n">Rector's Award</div><div class="l">University of Zagreb, 2026 (team research project)</div></div>
-  <div class="stat"><div class="n">2×</div><div class="l">national basketball champion, now a stats guy for the federation</div></div>
-</div>
+<main class="wrap">
+  <section>
+    <h2>About</h2>
+    <p>I'm a first-year Master's student in Data Science at the University of Zagreb and a part-time quantitative analyst at Erste Asset Management. I like taking a new dataset apart and checking whether a pattern still holds once I stop wanting it to be true.</p>
+    <p class="muted">Open to ML / data science internships for summer 2027 and to hackathon teams.</p>
+  </section>
 
-<main>
-<section id="about">
-  <div class="wrap">
-    <p class="eyebrow">01 · About</p>
-    <h2>Statistics first, then the model.</h2>
-    <div class="about">
-      <div>
-        <p>I'm a first-year MSc student in Data Science at the Faculty of Electrical Engineering and Computing (FER), University of Zagreb. I like taking a new dataset, looking at it from several angles and checking whether a pattern still holds once I stop <i>wanting</i> it to be true.</p>
-        <p>My main interests are <b>statistical machine learning</b> and <b>time-series and probabilistic forecasting</b>, mostly on financial and economic data. My bachelor's thesis compared classical econometrics with LSTM networks for estimating factors in asset-return models. Part-time, I build volatility models and backtest strategies as a quantitative analyst at Erste Asset Management.</p>
-        <p>I like problems where an idea gets tested objectively, so I spend a lot of free time on hackathons, datathons and trading competitions.</p>
-      </div>
-      <dl class="facts">
-        <div><dt>Based in</dt><dd>Zagreb, Croatia</dd></div>
-        <div><dt>Studying</dt><dd>MSc Data Science, FER</dd></div>
-        <div><dt>Working</dt><dd>Quant Analyst, Erste AM</dd></div>
-        <div><dt>Interests</dt><dd>Stat. ML · time series · forecasting</dd></div>
-        <div><dt>Languages</dt><dd>Croatian · English (C1) · German (basic)</dd></div>
-        <div><dt>Looking for</dt><dd>ML / DS internship 2027 · hackathon teams</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
+  <section>
+    <h2>Projects</h2>
+    <div class="entry"><h3>Fiscal map of Croatia</h3><span class="badge">Datathon winner</span>
+      <p>Rated the fiscal responsibility of every Croatian local government unit and simulated the stalled municipal merger reform. Open Data Portal Datathon 2026.</p></div>
+    <div class="entry"><h3>ML factor estimation in asset-return models</h3><span class="badge">BSc thesis</span>
+      <p>Fama–MacBeth regressions compared with LSTM networks for estimating return factors.</p></div>
+    <div class="entry"><h3>Cross-exchange crypto arbitrage bot</h3><span class="badge">2nd of 700+</span>
+      <p>University Trading Tournament, 30+ universities.</p></div>
+    <div class="entry"><h3>Prediction-market arbitrage bots</h3><span class="badge">live</span>
+      <p>Built and deployed bots that trade mispricings on Polymarket.</p></div>
+    <div class="entry"><h3>CROBEX index event study</h3><span class="badge">research</span>
+      <p>Abnormal returns and volume around index additions and deletions, in R.</p></div>
+    <div class="entry"><h3>CareFree</h3><span class="badge">Rector's Award</span>
+      <p>Team research project on a digital system that helps students seek psychological help.</p></div>
+  </section>
 
-<section id="projects">
-  <div class="wrap">
-    <p class="eyebrow">02 · Selected work</p>
-    <h2>Projects &amp; research</h2>
-    <div class="grid">
+  <section>
+    <h2>Experience</h2>
+    <div class="entry"><h3>Quantitative Analyst · Erste Asset Management</h3><span class="when">2026 –</span>
+      <p>Volatility models, strategy backtesting and fixed-income tools in Python and R.</p></div>
+    <div class="entry"><h3>Digitalisation Intern · KPMG Croatia</h3><span class="when">2026</span>
+      <p>Production planning as a linear program in Python (Pyomo).</p></div>
+    <div class="entry"><h3>Intern · UniCredit Croatia</h3><span class="when">2025</span>
+      <p>SQL reporting on banking data for the Croatian National Bank.</p></div>
+  </section>
 
-      <article class="card">
-        <span class="badge">🏆 Winner · Open Data Portal Datathon 2026</span>
-        <h3>Fiscal map of Croatia</h3>
-        <p>Rated the fiscal responsibility of <b>every Croatian local government unit</b> from open government data, then simulated how the stalled municipal merger reform would play out. Organised by the Ministry of Justice, Public Administration and Digital Transformation.</p>
-        <div class="tags"><span class="tag">open data</span><span class="tag">scoring model</span><span class="tag">simulation</span><span class="tag">geo-viz</span></div>
-        <!-- TODO: add repo / demo link -->
-      </article>
+  <section>
+    <h2>Education</h2>
+    <div class="entry"><h3>MSc Data Science · FER, University of Zagreb</h3><span class="when">2026 – 2028</span></div>
+    <div class="entry"><h3>BSc Computing · FER, University of Zagreb</h3><span class="when">2023 – 2026</span>
+      <p>GPA 3.8 / 5.0 · top student in Statistical Programming and in Algorithms &amp; Data Structures</p></div>
+  </section>
 
-      <article class="card">
-        <span class="badge">BSc thesis</span>
-        <h3>ML-based factor estimation in factor models of asset returns</h3>
-        <div class="formula">r<sub>i,t</sub> = α<sub>i</sub> + β<sub>i</sub>′ f<sub>t</sub> + ε<sub>i,t</sub></div>
-        <p>Compared classical <b>Fama–MacBeth</b> cross-sectional regressions with <b>LSTM networks</b> for estimating the factors that drive asset returns. Supervised by Asst. Prof. Stjepan Begušić.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">LSTM</span><span class="tag">econometrics</span><span class="tag">time series</span></div>
-      </article>
-
-      <article class="card">
-        <span class="badge">🥈 2nd of 700+ · University Trading Tournament</span>
-        <h3>Cross-exchange crypto arbitrage bot</h3>
-        <p>Built a bot that detects and trades price differences for the same asset across crypto exchanges. It finished second among 700+ competitors from 30+ universities.</p>
-        <div class="tags"><span class="tag">algorithmic trading</span><span class="tag">real-time data</span><span class="tag">execution</span></div>
-      </article>
-
-      <article class="card">
-        <span class="badge">Personal project · live</span>
-        <h3>Prediction-market arbitrage bots</h3>
-        <p>Built and deployed live bots that find and trade mispricings on <b>Polymarket</b> prediction markets, where prices are probabilities and the constraints between related markets can be exploited.</p>
-        <div class="tags"><span class="tag">probability</span><span class="tag">deployment</span><span class="tag">APIs</span></div>
-      </article>
-
-      <article class="card">
-        <span class="badge">Project-R · university research</span>
-        <h3>CROBEX index inclusion: an event study</h3>
-        <div class="formula">AR<sub>i,t</sub> = r<sub>i,t</sub> − (<span class="hat">α</span><sub>i</sub> + <span class="hat">β</span><sub>i</sub> r<sub>m,t</sub>)</div>
-        <p>Measured abnormal returns and trading volume around additions to and deletions from the CROBEX index on the Zagreb Stock Exchange.</p>
-        <div class="tags"><span class="tag">R</span><span class="tag">event study</span><span class="tag">hypothesis testing</span></div>
-      </article>
-
-      <article class="card">
-        <span class="badge">🎓 Rector's Award 2026</span>
-        <h3>CareFree</h3>
-        <p>An interdisciplinary team project: developing and evaluating a digital system that helps students take the first step toward professional psychological help. It received the University of Zagreb Rector's Award.</p>
-        <div class="tags"><span class="tag">interdisciplinary</span><span class="tag">evaluation</span><span class="tag">teamwork</span></div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <p class="eyebrow">03 · Experience</p>
-    <h2>Where I've applied it</h2>
-    <div class="tl">
-      <div class="item">
-        <div class="when">Apr 2026 — present</div>
-        <h3>Erste Asset Management</h3>
-        <div class="role">Quantitative Analyst (part-time)</div>
-        <ul>
-          <li>Build volatility models in Python and R that portfolio managers use to measure and manage portfolio risk.</li>
-          <li>Research and backtest systematic trading strategies aimed at better risk-adjusted performance.</li>
-          <li>Develop fixed-income analysis tools: yield-curve scenarios, duration and bond spreads.</li>
-        </ul>
-      </div>
-      <div class="item">
-        <div class="when">Feb 2026 — Apr 2026</div>
-        <h3>KPMG Croatia</h3>
-        <div class="role">Digitalisation Intern</div>
-        <ul>
-          <li>Formulated a production-planning problem for one of Croatia's largest companies as a <b>linear program</b> and solved it in Python (Pyomo).</li>
-        </ul>
-      </div>
-      <div class="item" style="padding-bottom:6px">
-        <div class="when">Sep 2025 — Jan 2026</div>
-        <h3>UniCredit Croatia</h3>
-        <div class="role">Intern, Financial &amp; Regulatory Reporting</div>
-        <ul>
-          <li>Wrote and optimised SQL scripts and reporting jobs on banking data for regulatory reporting to the Croatian National Bank.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="education">
-  <div class="wrap">
-    <p class="eyebrow">04 · Education &amp; toolkit</p>
-    <h2>Foundations</h2>
-    <div class="two">
-      <div class="panel">
-        <div class="muted mono" style="font-size:13px">Oct 2026 — Jul 2028</div>
-        <h3>MSc Data Science</h3>
-        <div class="muted">FER, University of Zagreb</div>
-        <ul><li>Machine Learning · Deep Learning · Multivariate Data Analysis</li></ul>
-        <div style="height:18px"></div>
-        <div class="muted mono" style="font-size:13px">Oct 2023 — Jul 2026</div>
-        <h3>BSc Computing <span class="muted" style="font-weight:400;font-size:15px">· GPA 3.8 / 5.0</span></h3>
-        <div class="muted">FER, University of Zagreb</div>
-        <ul>
-          <li>Stochastic Processes · Statistical Data Analysis · Artificial Intelligence</li>
-          <li>Top-performing student in Statistical Programming and in Algorithms &amp; Data Structures</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3 style="margin-bottom:8px">Toolkit</h3>
-        <div class="skillrow"><b>languages</b><span>Python, R, SQL, C/C++, Java</span></div>
-        <div class="skillrow"><b>ml / stats</b><span>pandas, NumPy, TensorFlow · regression, LSTMs, volatility models, event studies</span></div>
-        <div class="skillrow"><b>optimisation</b><span>linear programming, Pyomo</span></div>
-        <div class="skillrow"><b>data</b><span>PostgreSQL, Oracle, Bloomberg Terminal</span></div>
-        <div class="skillrow"><b>tools</b><span>Git, Bash, Claude Code, Excel</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="off">
-  <div class="wrap">
-    <p class="eyebrow">05 · Off the clock</p>
-    <h2>Outside work</h2>
-    <div class="off">
-      <div class="panel"><div class="big">🏀</div><h3>Basketball, by the numbers</h3><p>Two-time national champion as a player. Now a statistician for the Croatian Basketball Federation.</p></div>
-      <div class="panel"><div class="big">∑</div><h3>Competitions</h3><p>Competitive programming, math competitions, hackathons and datathons. If there's a leaderboard, I'm probably interested.</p></div>
-      <div class="panel"><div class="big">⇄</div><h3>Communities</h3><p>EESTEC, and the Algorithmic Analysis &amp; Market Modelling group of the Financial Club.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <p class="eyebrow">06 · Contact</p>
-    <h2>Building a team or hiring an intern?</h2>
-    <p>I'm looking for ML / data science internships for summer 2027 and teammates for hackathons. If you need someone who handles the statistics and the models, let's talk.</p>
-    <div class="btns">
-      <a class="btn primary" href="mailto:damjan.crnkovic05@gmail.com">damjan.crnkovic05@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/damjan-crnkovic" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/damjancrnkovic" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</section>
+  <section>
+    <h2>Skills &amp; interests</h2>
+    <p>Python (pandas, NumPy, TensorFlow), R, SQL, C/C++, Java, Git.</p>
+    <p class="muted">Competitive programming, math competitions, hackathons. Two-time national basketball champion, now a statistician for the Croatian Basketball Federation.</p>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 Damjan Crnković · hand-written HTML, no frameworks</span>
-    <span>psst, press <kbd>~</kbd></span>
-  </div>
+  <div class="wrap">Damjan Crnković · <a href="mailto:damjan.crnkovic05@gmail.com">damjan.crnkovic05@gmail.com</a></div>
 </footer>
 
-<div id="term" role="dialog" aria-label="Terminal">
-  <div class="bar"><i></i><i></i><i></i>&nbsp; damjan@fer:~ <button id="termclose" aria-label="Close terminal">✕</button></div>
-  <div id="out"></div>
-  <form id="termin" autocomplete="off"><span>$</span><input id="cmd" spellcheck="false" aria-label="Command"></form>
-</div>
-
 <script>
-/* ---------- hide CV button until cv.pdf is uploaded ---------- */
-let hasCV = true;
-fetch('cv.pdf', {method:'HEAD'}).then(r => { if (!r.ok) throw 0; }).catch(() => {
-  hasCV = false; document.querySelectorAll('.cvlink').forEach(a => a.remove());
-});
-
-/* ---------- theme ---------- */
+/* theme */
 const root = document.documentElement;
 const saved = localStorage.getItem('theme');
 if (saved) root.dataset.theme = saved;
-else if (matchMedia('(prefers-color-scheme: light)').matches) root.dataset.theme = 'light';
+else if (matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme = 'dark';
 document.getElementById('themebtn').onclick = () => {
-  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   localStorage.setItem('theme', root.dataset.theme);
   draw();
 };
 
-/* ---------- GARCH(1,1) Monte Carlo hero ---------- */
-const cv = document.getElementById('sim'), ctx = cv.getContext('2d');
-const N = 200, T = 180;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let paths = [], q = [], progress = 0, hoverX = null, W = 0, H = 0, raf = null;
-let params = {omega: 1e-5, alpha: 0.09, beta: 0.89};
+/* CV link: hidden until cv.pdf exists */
+fetch('cv.pdf', {method:'HEAD'}).then(r => { if (!r.ok) throw 0; })
+  .catch(() => document.querySelectorAll('.cvlink').forEach(a => a.remove()));
 
-function randn(){ let u = 0, v = 0; while(!u) u = Math.random(); while(!v) v = Math.random();
-  return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v); }
+/* GARCH(1,1) Monte Carlo background */
+const cv = document.getElementById('sim'), ctx = cv.getContext('2d');
+const N = 150, T = 160, omega = 1e-5, alpha = 0.09, beta = 0.89;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paths = [], q = [], progress = 1, W = 0, H = 0, raf;
+const randn = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random();
+  return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v); };
 
 function simulate(){
-  const {omega, alpha, beta} = params;
   const s0 = omega / (1 - alpha - beta);
-  paths = [];
-  for (let i = 0; i < N; i++){
-    let s2 = s0 * Math.exp(0.5*randn()), eps = 0, x = 0; const p = [0];
-    for (let t = 1; t < T; t++){
-      s2 = omega + alpha*eps*eps + beta*s2;
-      eps = Math.sqrt(s2) * randn();
-      x += eps; p.push(x);
-    }
-    paths.push(p);
-  }
+  paths = Array.from({length: N}, () => {
+    let s2 = s0, e = 0, x = 0; const p = [0];
+    for (let t = 1; t < T; t++){ s2 = omega + alpha*e*e + beta*s2; e = Math.sqrt(s2)*randn(); x += e; p.push(x); }
+    return p;
+  });
   q = [];
   for (let t = 0; t < T; t++){
-    const col = paths.map(p => p[t]).sort((a,b) => a-b);
-    const at = f => col[Math.min(N-1, Math.floor(f*(N-1)))];
-    q.push({p5:at(.05), p25:at(.25), p50:at(.5), p75:at(.75), p95:at(.95)});
+    const c = paths.map(p => p[t]).sort((a,b) => a-b), at = f => c[Math.floor(f*(N-1))];
+    q.push([at(.05), at(.5), at(.95)]);
   }
 }
-
 function resize(){
   const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
-  W = r.width; H = r.height; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0);
-  draw();
+  W = r.width; H = r.height; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0); draw();
 }
-
-function css(v){ return getComputedStyle(root).getPropertyValue(v).trim(); }
-
 function draw(){
-  if (!W) return;
+  if (!W || !q.length) return;
   ctx.clearRect(0,0,W,H);
-  const acc = css('--accent'), light = root.dataset.theme === 'light';
-  const x0 = W*0.04, x1 = W*0.98, yc = H*0.52;
-  const spread = Math.max(...q.map(o => Math.max(Math.abs(o.p5), Math.abs(o.p95))), 1e-9);
-  const ys = (H*0.40) / spread;
-  const X = t => x0 + (x1-x0) * t/(T-1), Y = v => yc - v*ys;
+  const acc = getComputedStyle(root).getPropertyValue('--accent').trim();
+  const spread = Math.max(1e-9, ...q.map(o => Math.max(-o[0], o[2])));
+  const X = t => W*0.02 + W*0.96*t/(T-1), Y = v => H*0.5 - v*(H*0.42)/spread;
   const upto = Math.max(1, Math.floor(progress*(T-1)));
-
-  // paths
-  ctx.lineWidth = 1;
-  ctx.strokeStyle = light ? 'rgba(29,99,214,0.07)' : 'rgba(124,196,255,0.07)';
-  for (const p of paths){
-    ctx.beginPath(); ctx.moveTo(X(0), Y(p[0]));
-    for (let t = 1; t <= upto; t++) ctx.lineTo(X(t), Y(p[t]));
-    ctx.stroke();
-  }
-  // bands
-  const band = (lo, hi, a) => {
-    ctx.beginPath(); ctx.moveTo(X(0), Y(q[0][hi]));
-    for (let t = 1; t <= upto; t++) ctx.lineTo(X(t), Y(q[t][hi]));
-    for (let t = upto; t >= 0; t--) ctx.lineTo(X(t), Y(q[t][lo]));
-    ctx.closePath(); ctx.globalAlpha = a; ctx.fillStyle = acc; ctx.fill(); ctx.globalAlpha = 1;
-  };
-  band('p5','p95', light ? .07 : .08);
-  band('p25','p75', light ? .10 : .12);
-  // median
-  ctx.beginPath(); ctx.moveTo(X(0), Y(q[0].p50));
-  for (let t = 1; t <= upto; t++) ctx.lineTo(X(t), Y(q[t].p50));
-  ctx.strokeStyle = acc; ctx.globalAlpha = .55; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1;
-
-  // hover readout
-  if (hoverX !== null && progress >= 1){
-    const t = Math.round((hoverX - x0) / (x1-x0) * (T-1));
-    if (t >= 0 && t < T){
-      const x = X(t);
-      ctx.strokeStyle = acc; ctx.globalAlpha = .5; ctx.setLineDash([3,4]);
-      ctx.beginPath(); ctx.moveTo(x, H*0.06); ctx.lineTo(x, H*0.96); ctx.stroke();
-      ctx.setLineDash([]); ctx.globalAlpha = 1;
-      for (const k of ['p5','p50','p95']){ ctx.beginPath(); ctx.arc(x, Y(q[t][k]), 3, 0, 7); ctx.fillStyle = acc; ctx.fill(); }
-      const pct = v => (v >= 0 ? '+' : '') + (100*(Math.exp(v)-1)).toFixed(1) + '%';
-      const lines = ['t = ' + t, 'P95 ' + pct(q[t].p95), 'P50 ' + pct(q[t].p50), 'P5  ' + pct(q[t].p5)];
-      ctx.font = '12px ' + css('--mono');
-      const bw = 112, bh = 74, bx = Math.min(x + 10, W - bw - 8), by = H*0.08;
-      ctx.fillStyle = light ? 'rgba(255,255,255,.92)' : 'rgba(11,13,18,.88)';
-      ctx.strokeStyle = css('--line'); ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 8) : ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = css('--text');
-      lines.forEach((l, i) => ctx.fillText(l, bx + 10, by + 18 + i*16));
-    }
-  }
-}
-
-function animate(){
-  progress = Math.min(1, progress + 0.012);
-  draw();
-  if (progress < 1) raf = requestAnimationFrame(animate);
+  ctx.strokeStyle = acc; ctx.lineWidth = 1; ctx.globalAlpha = 0.045;
+  for (const p of paths){ ctx.beginPath(); ctx.moveTo(X(0), Y(0)); for (let t = 1; t <= upto; t++) ctx.lineTo(X(t), Y(p[t])); ctx.stroke(); }
+  ctx.globalAlpha = 0.06; ctx.fillStyle = acc; ctx.beginPath(); ctx.moveTo(X(0), Y(q[0][2]));
+  for (let t = 1; t <= upto; t++) ctx.lineTo(X(t), Y(q[t][2]));
+  for (let t = upto; t >= 0; t--) ctx.lineTo(X(t), Y(q[t][0]));
+  ctx.fill();
+  ctx.globalAlpha = 0.35; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(X(0), Y(0));
+  for (let t = 1; t <= upto; t++) ctx.lineTo(X(t), Y(q[t][1]));
+  ctx.stroke(); ctx.globalAlpha = 1;
 }
 function resample(){
   cancelAnimationFrame(raf); simulate();
-  if (reduce){ progress = 1; draw(); } else { progress = 0; animate(); }
+  if (reduce) { progress = 1; draw(); return; }
+  progress = 0;
+  (function step(){ progress = Math.min(1, progress + 0.015); draw(); if (progress < 1) raf = requestAnimationFrame(step); })();
 }
-cv.addEventListener('mousemove', e => { hoverX = e.offsetX; if (progress >= 1) draw(); });
-cv.addEventListener('mouseleave', () => { hoverX = null; draw(); });
 cv.addEventListener('click', resample);
 addEventListener('resize', resize);
 simulate(); resize(); resample();
-
-/* ---------- terminal easter egg ---------- */
-const term = document.getElementById('term'), out = document.getElementById('out'), cmd = document.getElementById('cmd');
-let hist = [], hi = 0;
-const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function print(html){ out.insertAdjacentHTML('beforeend', html + '\n'); out.scrollTop = out.scrollHeight; }
-const C = {
-  help: () => `commands:
-  whoami      who is this
-  projects    list projects
-  awards      the shiny stuff
-  skills      toolkit
-  contact     how to reach me
-  cv          open CV (PDF)
-  garch [a b] resample the hero, optionally with α, β
-  theme       toggle light/dark
-  clear       clear screen
-  exit        close terminal`,
-  whoami: () => `Damjan Crnković — MSc Data Science @ FER Zagreb
-Quant Analyst @ Erste Asset Management (part-time)
-interests: statistical ML, time series, probabilistic forecasting`,
-  projects: () => `[1] Fiscal map of Croatia ............ datathon winner
-[2] ML factor estimation (thesis) ..... Fama–MacBeth vs LSTM
-[3] Crypto arbitrage bot .............. 2nd / 700+
-[4] Polymarket arbitrage bots ......... live
-[5] CROBEX event study ................ R, abnormal returns
-[6] CareFree .......................... Rector's Award
-→ <a href="#projects" onclick="closeTerm()">scroll to projects</a>`,
-  awards: () => `🏆 Open Data Portal Datathon 2026 — 1st
-🥈 University Trading Tournament — 2nd of 700+
-🎓 Rector's Award, University of Zagreb 2026
-🏀 2× national basketball champion`,
-  skills: () => `python r sql c/c++ java | pandas numpy tensorflow | pyomo | git bash | bloomberg`,
-  contact: () => `email    <a href="mailto:damjan.crnkovic05@gmail.com">damjan.crnkovic05@gmail.com</a>
-linkedin <a href="https://www.linkedin.com/in/damjan-crnkovic" target="_blank" rel="noopener">/in/damjan-crnkovic</a>
-github   <a href="https://github.com/damjancrnkovic" target="_blank" rel="noopener">/damjancrnkovic</a>`,
-  cv: () => { if (!hasCV) return 'cv.pdf: coming soon — meanwhile see <a href="https://www.linkedin.com/in/damjan-crnkovic" target="_blank" rel="noopener">LinkedIn</a>'; open('cv.pdf', '_blank'); return 'opening cv.pdf …'; },
-  theme: () => { document.getElementById('themebtn').click(); return 'theme → ' + root.dataset.theme; },
-  clear: () => { out.innerHTML = ''; return null; },
-  exit: () => { closeTerm(); return null; },
-  ls: () => 'about/  projects/  experience/  cv.pdf  secrets.txt',
-  'cat': a => a[0] === 'secrets.txt' ? 'the best model is usually a well-specified linear regression. don\'t tell anyone.' : 'cat: ' + esc(a[0]||'') + ': no such file',
-  sudo: a => a.join(' ') === 'hire-me' || a.join(' ') === 'hire me' ? 'permission granted ✓ → <a href="mailto:damjan.crnkovic05@gmail.com">send the offer here</a>' : 'nice try.',
-  garch: a => {
-    if (a.length){
-      const al = parseFloat(a[0]), be = parseFloat(a[1]);
-      if (!(al >= 0 && be >= 0 && al + be < 1)) return 'need α ≥ 0, β ≥ 0, α + β < 1 (stationarity)';
-      params.alpha = al; params.beta = be;
-    }
-    resample();
-    return `resampled ${N} paths · ω=${params.omega} α=${params.alpha} β=${params.beta} · persistence α+β=${(params.alpha+params.beta).toFixed(2)}`;
-  },
-};
-function run(line){
-  print(`<span class="p">$</span> ${esc(line)}`);
-  const [c, ...a] = line.trim().split(/\s+/);
-  if (!c) return;
-  const f = C[c.toLowerCase()];
-  const r = f ? f(a) : `${esc(c)}: command not found — try 'help'`;
-  if (r) print(r);
-}
-function openTerm(){ term.classList.add('open'); if (!out.innerHTML) print("welcome. type 'help' to get started."); cmd.focus(); }
-function closeTerm(){ term.classList.remove('open'); }
-document.getElementById('termbtn').onclick = () => term.classList.contains('open') ? closeTerm() : openTerm();
-document.getElementById('termclose').onclick = closeTerm;
-document.getElementById('termin').onsubmit = e => { e.preventDefault(); const v = cmd.value; if (v.trim()) { hist.push(v); hi = hist.length; } cmd.value = ''; run(v); };
-cmd.addEventListener('keydown', e => {
-  if (e.key === 'ArrowUp' && hi > 0){ cmd.value = hist[--hi]; e.preventDefault(); }
-  else if (e.key === 'ArrowDown'){ hi = Math.min(hist.length, hi + 1); cmd.value = hist[hi] || ''; e.preventDefault(); }
-  else if (e.key === 'Escape') closeTerm();
-});
-addEventListener('keydown', e => {
-  if ((e.key === '~' || e.key === '`') && document.activeElement !== cmd){ e.preventDefault(); term.classList.contains('open') ? closeTerm() : openTerm(); }
-});
 </script>
 </body>
 </html>
