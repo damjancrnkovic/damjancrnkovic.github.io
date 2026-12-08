@@ -35,19 +35,40 @@ h1{font-size:clamp(34px,6vw,48px);line-height:1.05;letter-spacing:-.03em;margin:
 .links a{color:var(--accent);text-decoration:none;font-weight:600}
 .links a:hover{text-decoration:underline}
 .toggle{position:absolute;top:16px;right:16px;z-index:2;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
-.cap{position:absolute;right:16px;bottom:10px;font:11.5px var(--mono);color:var(--muted);pointer-events:none}
+.cap{position:absolute;right:16px;bottom:10px;z-index:2;display:flex;align-items:center;gap:10px;font:11.5px var(--mono);color:var(--muted)}
+.cap button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer}
+.tune{display:none;align-items:center;gap:12px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:8px;padding:5px 10px;backdrop-filter:blur(6px)}
+.tune.open{display:flex}
+.tune label{display:flex;align-items:center;gap:6px;color:var(--text)}
+.tune input{width:84px;accent-color:var(--accent)}
+.tune output{min-width:32px;color:var(--muted)}
 @media (max-width:620px){
   .hero .wrap{flex-direction:column;align-items:flex-start;gap:22px;padding-top:64px}
   .photo{width:120px;height:120px}
   .photo span{font-size:32px}
-  .cap{display:none}
+  .cap .hint{display:none}
+  .tune input{width:64px}
 }
+
+/* scroll path in the left margin (wide screens only) */
+#rail{position:fixed;top:0;left:calc(50% - 380px - 84px);width:56px;height:100vh;pointer-events:none;display:none}
+@media (min-width:1000px){#rail{display:block}}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
 /* sections */
 section{padding:52px 0 0}
 h2{font:600 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
 p{margin:0 0 12px}
-.entry{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.entry{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.entry::before{content:"";position:absolute;left:-16px;top:14px;bottom:14px;width:2px;border-radius:2px;background:var(--accent);transform:scaleY(0);transition:transform .25s ease}
+.entry:first-of-type::before{top:0}
+.entry:hover::before{transform:scaleY(1)}
+.entry h3{transition:color .2s}
+.entry:hover h3{color:var(--accent)}
 .entry:first-of-type{border-top:0;padding-top:0}
 .entry h3{margin:0;font-size:16.5px}
 .entry .when{font:13px var(--mono);color:var(--muted);white-space:nowrap;padding-top:2px}
@@ -76,8 +97,16 @@ footer a{color:var(--accent)}
       </div>
     </div>
   </div>
-  <div class="cap">GARCH(1,1) Monte Carlo · click to resample</div>
+  <div class="cap">
+    <div class="tune" id="tune">
+      <label>α <input type="range" id="ra" min="0" max="0.3" step="0.01" value="0.09"><output id="oa">0.09</output></label>
+      <label>β <input type="range" id="rb" min="0" max="0.97" step="0.01" value="0.89"><output id="ob">0.89</output></label>
+    </div>
+    <span class="hint">GARCH(1,1) Monte Carlo · hover for the distribution · click to resample ·</span>
+    <button id="tunebtn" aria-expanded="false">tune α, β</button>
+  </div>
 </header>
+<canvas id="rail" aria-hidden="true" style="opacity:0;transition:opacity .2s"></canvas>
 
 <main class="wrap">
   <section>
@@ -139,23 +168,26 @@ else if (matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme 
 document.getElementById('themebtn').onclick = () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   localStorage.setItem('theme', root.dataset.theme);
-  draw();
+  draw(); drawRail();
 };
 
 /* CV link: hidden until cv.pdf exists */
 fetch('cv.pdf', {method:'HEAD'}).then(r => { if (!r.ok) throw 0; })
   .catch(() => document.querySelectorAll('.cvlink').forEach(a => a.remove()));
 
-/* GARCH(1,1) Monte Carlo background */
+/* ---------- GARCH(1,1) Monte Carlo hero ---------- */
 const cv = document.getElementById('sim'), ctx = cv.getContext('2d');
-const N = 150, T = 160, omega = 1e-5, alpha = 0.09, beta = 0.89;
+const N = 150, T = 160, omega = 1e-5;
+let alpha = 0.09, beta = 0.89;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let paths = [], q = [], progress = 1, W = 0, H = 0, raf;
+let paths = [], q = [], progress = 1, W = 0, H = 0, raf, hover = null;
+const accent = () => getComputedStyle(root).getPropertyValue('--accent').trim();
+const muted = () => getComputedStyle(root).getPropertyValue('--muted').trim();
 const randn = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random();
   return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v); };
 
 function simulate(){
-  const s0 = omega / (1 - alpha - beta);
+  const s0 = omega / Math.max(1e-3, 1 - alpha - beta);
   paths = Array.from({length: N}, () => {
     let s2 = s0, e = 0, x = 0; const p = [0];
     for (let t = 1; t < T; t++){ s2 = omega + alpha*e*e + beta*s2; e = Math.sqrt(s2)*randn(); x += e; p.push(x); }
@@ -171,12 +203,15 @@ function resize(){
   const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
   W = r.width; H = r.height; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0); draw();
 }
+const X0 = () => W*0.02, XW = () => W*0.96;
+function scale(){
+  const spread = Math.max(1e-9, ...q.map(o => Math.max(-o[0], o[2])));
+  return v => H*0.5 - v*(H*0.42)/spread;
+}
 function draw(){
   if (!W || !q.length) return;
   ctx.clearRect(0,0,W,H);
-  const acc = getComputedStyle(root).getPropertyValue('--accent').trim();
-  const spread = Math.max(1e-9, ...q.map(o => Math.max(-o[0], o[2])));
-  const X = t => W*0.02 + W*0.96*t/(T-1), Y = v => H*0.5 - v*(H*0.42)/spread;
+  const acc = accent(), Y = scale(), X = t => X0() + XW()*t/(T-1);
   const upto = Math.max(1, Math.floor(progress*(T-1)));
   ctx.strokeStyle = acc; ctx.lineWidth = 1; ctx.globalAlpha = 0.045;
   for (const p of paths){ ctx.beginPath(); ctx.moveTo(X(0), Y(0)); for (let t = 1; t <= upto; t++) ctx.lineTo(X(t), Y(p[t])); ctx.stroke(); }
@@ -187,15 +222,100 @@ function draw(){
   ctx.globalAlpha = 0.35; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(X(0), Y(0));
   for (let t = 1; t <= upto; t++) ctx.lineTo(X(t), Y(q[t][1]));
   ctx.stroke(); ctx.globalAlpha = 1;
+  if (hover !== null && progress >= 1) drawSlice(X, Y, acc);
 }
+
+/* hover: the distribution of all paths at time t (Gaussian KDE), drawn sideways */
+function drawSlice(X, Y, acc){
+  const t = Math.max(2, Math.min(T-1, Math.round((hover - X0()) / XW() * (T-1))));
+  const x = X(t), vals = paths.map(p => p[t]);
+  const mean = vals.reduce((a,b) => a+b, 0) / N;
+  const sd = Math.sqrt(vals.reduce((a,b) => a + (b-mean)**2, 0) / N) || 1e-9;
+  const h = 1.06 * sd * Math.pow(N, -0.2);
+  const lo = Math.min(...vals) - 2*h, hi = Math.max(...vals) + 2*h, K = 90;
+  const grid = Array.from({length: K}, (_, i) => lo + (hi-lo)*i/(K-1));
+  const dens = grid.map(g => vals.reduce((s, v) => s + Math.exp(-0.5*((g-v)/h)**2), 0));
+  const dmax = Math.max(...dens), maxw = Math.min(130, W*0.14), dir = x > W*0.8 ? -1 : 1;
+
+  ctx.strokeStyle = acc; ctx.globalAlpha = .35; ctx.setLineDash([3,4]); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); ctx.setLineDash([]);
+
+  ctx.beginPath(); ctx.moveTo(x, Y(grid[0]));
+  grid.forEach((g, i) => ctx.lineTo(x + dir*maxw*dens[i]/dmax, Y(g)));
+  ctx.lineTo(x, Y(grid[K-1])); ctx.closePath();
+  ctx.globalAlpha = .16; ctx.fillStyle = acc; ctx.fill();
+  ctx.globalAlpha = .8; ctx.lineWidth = 1.3; ctx.stroke();
+
+  ctx.globalAlpha = 1; ctx.font = '11px ' + getComputedStyle(root).getPropertyValue('--mono');
+  ctx.textAlign = dir > 0 ? 'left' : 'right';
+  const pct = v => (v >= 0 ? '+' : '−') + Math.abs(100*(Math.exp(v)-1)).toFixed(1) + '%';
+  [['P95', q[t][2]], ['P50', q[t][1]], ['P5', q[t][0]]].forEach(([k, v]) => {
+    ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(x, Y(v), 2.6, 0, 7); ctx.fill();
+    const label = `${k} ${pct(v)}`, tw = ctx.measureText(label).width, lx = x + dir*(maxw + 8);
+    ctx.fillStyle = getComputedStyle(root).getPropertyValue('--bg'); ctx.globalAlpha = .85;
+    ctx.fillRect(dir > 0 ? lx - 4 : lx - tw - 4, Y(v) - 9, tw + 8, 17); ctx.globalAlpha = 1;
+    ctx.fillStyle = muted(); ctx.fillText(label, lx, Y(v) + 4);
+  });
+  ctx.fillText(`t = ${t}`, x + dir*8, 16);
+}
+
 function resample(){
-  cancelAnimationFrame(raf); simulate();
+  cancelAnimationFrame(raf); simulate(); drawRail();
   if (reduce) { progress = 1; draw(); return; }
   progress = 0;
   (function step(){ progress = Math.min(1, progress + 0.015); draw(); if (progress < 1) raf = requestAnimationFrame(step); })();
 }
 cv.addEventListener('click', resample);
-addEventListener('resize', resize);
+cv.addEventListener('pointermove', e => { hover = e.offsetX; if (progress >= 1) draw(); });
+cv.addEventListener('pointerleave', () => { hover = null; draw(); });
+
+/* α, β sliders (kept stationary: α + β ≤ 0.99) */
+const ra = document.getElementById('ra'), rb = document.getElementById('rb');
+function setParams(changed){
+  alpha = +ra.value; beta = +rb.value;
+  if (alpha + beta > 0.99){ if (changed === ra){ beta = +(0.99 - alpha).toFixed(2); rb.value = beta; } else { alpha = +(0.99 - beta).toFixed(2); ra.value = alpha; } }
+  document.getElementById('oa').value = alpha.toFixed(2); document.getElementById('ob').value = beta.toFixed(2);
+  cancelAnimationFrame(raf); simulate(); progress = 1; draw(); drawRail();
+}
+ra.addEventListener('input', () => setParams(ra));
+rb.addEventListener('input', () => setParams(rb));
+const tunebtn = document.getElementById('tunebtn');
+tunebtn.onclick = () => {
+  const open = document.getElementById('tune').classList.toggle('open');
+  tunebtn.textContent = open ? 'close' : 'tune α, β'; tunebtn.setAttribute('aria-expanded', open);
+};
+
+/* ---------- scroll: one sample path drawn down the left margin ---------- */
+const rail = document.getElementById('rail'), rctx = rail.getContext('2d');
+function drawRail(){
+  if (getComputedStyle(rail).display === 'none' || !paths.length) return;
+  const d = devicePixelRatio || 1, w = 56, h = innerHeight;
+  if (rail.width !== w*d || rail.height !== h*d){ rail.width = w*d; rail.height = h*d; }
+  rctx.setTransform(d,0,0,d,0,0); rctx.clearRect(0,0,w,h);
+  const p = paths[0], m = Math.max(1e-9, ...p.map(Math.abs));
+  const P = t => [w/2 + p[t]/m*20, 28 + (h-56)*t/(T-1)];
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const upto = Math.round((max > 0 ? Math.min(1, scrollY/max) : 1) * (T-1));
+  const acc = accent();
+  rctx.strokeStyle = acc; rctx.lineWidth = 1.2;
+  rctx.globalAlpha = .12; rctx.beginPath(); rctx.moveTo(...P(0)); for (let t = 1; t < T; t++) rctx.lineTo(...P(t)); rctx.stroke();
+  rctx.globalAlpha = .7; rctx.beginPath(); rctx.moveTo(...P(0)); for (let t = 1; t <= upto; t++) rctx.lineTo(...P(t)); rctx.stroke();
+  rctx.globalAlpha = 1; rctx.fillStyle = acc; rctx.beginPath(); rctx.arc(...P(upto), 3.2, 0, 7); rctx.fill();
+}
+
+/* ---------- scroll: fade the hero, reveal sections ---------- */
+const hero = document.querySelector('.hero');
+addEventListener('scroll', () => {
+  cv.style.opacity = Math.max(0.2, 1 - scrollY / hero.offsetHeight);
+  rail.style.opacity = Math.min(1, scrollY / hero.offsetHeight);
+  drawRail();
+}, {passive: true});
+document.querySelectorAll('main section').forEach(sec =>
+  [...sec.children].forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = Math.min(i, 6)*60 + 'ms'; }));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+addEventListener('resize', () => { resize(); drawRail(); });
 simulate(); resize(); resample();
 </script>
 </body>
