@@ -35,19 +35,11 @@ h1{font-size:clamp(34px,6vw,48px);line-height:1.05;letter-spacing:-.03em;margin:
 .links a{color:var(--accent);text-decoration:none;font-weight:600}
 .links a:hover{text-decoration:underline}
 .toggle{position:absolute;top:16px;right:16px;z-index:2;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
-.cap{position:absolute;right:16px;bottom:10px;z-index:2;display:flex;align-items:center;gap:10px;font:11.5px var(--mono);color:var(--muted)}
-.cap button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer}
-.tune{display:none;align-items:center;gap:12px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:8px;padding:5px 10px;backdrop-filter:blur(6px)}
-.tune.open{display:flex}
-.tune label{display:flex;align-items:center;gap:6px;color:var(--text)}
-.tune input{width:84px;accent-color:var(--accent)}
-.tune output{min-width:32px;color:var(--muted)}
+.cap{position:absolute;right:16px;bottom:10px;font:11.5px var(--mono);color:var(--muted);pointer-events:none}
 @media (max-width:620px){
   .hero .wrap{flex-direction:column;align-items:flex-start;gap:22px;padding-top:64px}
   .photo{width:120px;height:120px}
   .photo span{font-size:32px}
-  .cap .hint{display:none}
-  .tune input{width:64px}
 }
 
 /* scroll path in the left margin (wide screens only) */
@@ -73,7 +65,16 @@ p{margin:0 0 12px}
 .entry h3{margin:0;font-size:16.5px}
 .entry .when{font:13px var(--mono);color:var(--muted);white-space:nowrap;padding-top:2px}
 .entry p{grid-column:1 / -1;margin:2px 0 0;color:var(--muted);font-size:15px}
-.badge{font:12px var(--mono);color:var(--accent);white-space:nowrap;padding-top:3px}
+.badge{font:12px var(--mono);color:var(--accent);white-space:nowrap;padding-top:3px;text-decoration:none}
+a.badge:hover{text-decoration:underline}
+.proj ul{grid-column:1 / -1;margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.proj li{margin:3px 0}
+.plinks{grid-column:1 / -1;margin-top:6px;font:13px var(--mono)}
+.plinks a{color:var(--accent);text-decoration:none}
+.plinks a:hover{text-decoration:underline}
+.sub{font:12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:30px 0 12px}
+.sub + .entry{border-top:0;padding-top:0}
+.sub + .entry::before{top:0}
 footer{margin-top:64px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--muted)}
 footer a{color:var(--accent)}
 </style>
@@ -97,14 +98,7 @@ footer a{color:var(--accent)}
       </div>
     </div>
   </div>
-  <div class="cap">
-    <div class="tune" id="tune">
-      <label>α <input type="range" id="ra" min="0" max="0.3" step="0.01" value="0.09"><output id="oa">0.09</output></label>
-      <label>β <input type="range" id="rb" min="0" max="0.97" step="0.01" value="0.89"><output id="ob">0.89</output></label>
-    </div>
-    <span class="hint">GARCH(1,1) Monte Carlo · click to resample ·</span>
-    <button id="tunebtn" aria-expanded="false">tune α, β</button>
-  </div>
+  <div class="cap">click to resample</div>
 </header>
 <canvas id="rail" aria-hidden="true" style="opacity:0;transition:opacity .2s"></canvas>
 
@@ -116,18 +110,61 @@ footer a{color:var(--accent)}
 
   <section>
     <h2>Projects</h2>
-    <div class="entry"><h3>Fiscal map of Croatia</h3><span class="badge">Datathon winner</span>
-      <p>Rated the fiscal responsibility of every Croatian local government unit and simulated the stalled municipal merger reform. Open Data Portal Datathon 2026.</p></div>
-    <div class="entry"><h3>ML factor estimation in asset-return models</h3><span class="badge">BSc thesis</span>
-      <p>Fama–MacBeth regressions compared with LSTM networks for estimating return factors.</p></div>
-    <div class="entry"><h3>Cross-exchange crypto arbitrage bot</h3><span class="badge">2nd of 700+</span>
-      <p>University Trading Tournament, 30+ universities.</p></div>
-    <div class="entry"><h3>Prediction-market arbitrage bots</h3><span class="badge">live</span>
-      <p>Built and deployed bots that trade mispricings on Polymarket.</p></div>
-    <div class="entry"><h3>CROBEX index event study</h3><span class="badge">research</span>
-      <p>Abnormal returns and volume around index additions and deletions, in R.</p></div>
-    <div class="entry"><h3>CareFree</h3><span class="badge">Rector's Award</span>
-      <p>Team research project on a digital system that helps students seek psychological help.</p></div>
+
+    <div class="entry proj"><h3>Fiscal map of Croatia</h3><span class="badge">Datathon winner</span>
+      <ul>
+        <li>Rated the fiscal responsibility of every Croatian local government unit using open government data.</li>
+        <li>Simulated how the stalled municipal merger reform would play out.</li>
+        <li>1st place, Open Data Portal Datathon 2026, organised by the Ministry of Justice, Public Administration and Digital Transformation.</li>
+      </ul></div>
+
+    <div class="entry proj"><h3>ML-based factor estimation in factor models of asset returns</h3><span class="badge">BSc thesis</span>
+      <ul>
+        <li>Tested whether an LSTM can estimate time-varying risk premiums in the Fama–French three-factor model better than classical methods.</li>
+        <li>Compared the historical mean, Fama–MacBeth regression, an oracle upper bound and an LSTM that also uses Shiller's Excess CAPE Yield.</li>
+        <li>Out-of-sample evaluation on 49 U.S. industry portfolios, monthly data 1970–2026. The LSTM beat the feasible classical methods.</li>
+      </ul>
+      <div class="plinks"><a href="https://github.com/damjancrnkovic/factor-models" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+
+    <div class="entry proj"><h3>Automated quality control of facade elements</h3><span class="badge">NeoData Hackathon 2025</span>
+      <ul>
+        <li>24-hour hackathon by Comminus and KFK: detect defects on aluminium and glass facade elements from photos.</li>
+        <li>Two-stage pipeline: a YOLO model classifies the element type, then element-specific defect detection with SAM3 prompts and geometric post-processing.</li>
+        <li>Built a Blender pipeline that rendered about 240 synthetic training images from CAD models, plus a Streamlit app that produces QC reports.</li>
+      </ul>
+      <div class="plinks"><a href="https://github.com/damjancrnkovic/Comminus-KFK" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+
+    <div class="entry proj"><h3>CROBEX index rebalancing effects</h3><span class="badge">Project-R</span>
+      <ul>
+        <li>Event study of abnormal returns (AR / CAR) and trading volume around inclusions in and exclusions from the CROBEX index, with t-tests.</li>
+        <li>Built long/short portfolio strategies on the index events.</li>
+        <li>Data pipeline from the Zagreb Stock Exchange API. Supervised by Asst. Prof. Stjepan Begušić.</li>
+      </ul>
+      <div class="plinks"><a href="https://github.com/abi-azan/CROBEX_index_rebalancing_effects" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+
+    <div class="entry proj"><h3>Prediction-market arbitrage bots</h3><span class="badge">live</span>
+      <ul>
+        <li>Built and deployed bots that find and trade mispricings on Polymarket prediction markets.</li>
+      </ul></div>
+
+    <div class="entry proj"><h3>Cross-exchange crypto arbitrage bot</h3><span class="badge">2nd of 700+</span>
+      <ul>
+        <li>Bot that trades price differences for the same asset across crypto exchanges.</li>
+        <li>2nd place in the University Trading Tournament, among 700+ competitors from 30+ universities.</li>
+      </ul></div>
+
+    <div class="entry proj"><h3>CareFree</h3><span class="badge">Rector's Award</span>
+      <ul>
+        <li>Web app that gives students anonymous, free access to psychological support.</li>
+        <li>An AI chatbot does the initial assessment and then connects the student with a licensed psychologist.</li>
+        <li>Interdisciplinary team research project, awarded the University of Zagreb Rector's Award 2026.</li>
+      </ul></div>
+
+    <p class="sub">Smaller projects</p>
+    <div class="entry"><h3>Spotify track analysis</h3><a class="badge" href="https://github.com/damjancrnkovic/spotify-exploratory-data-analysis" target="_blank" rel="noopener">GitHub ↗</a>
+      <p>Exploratory data analysis and basic machine learning on Spotify track features.</p></div>
+    <div class="entry"><h3>Oscars statistical analysis</h3><a class="badge" href="https://github.com/damjancrnkovic/Oscars-Statistical-Data-Analysis" target="_blank" rel="noopener">GitHub ↗</a>
+      <p>Team statistical analysis of Academy Awards data in R and R Markdown.</p></div>
   </section>
 
   <section>
@@ -174,43 +211,42 @@ document.getElementById('themebtn').onclick = () => {
 fetch('cv.pdf', {method:'HEAD'}).then(r => { if (!r.ok) throw 0; })
   .catch(() => document.querySelectorAll('.cvlink').forEach(a => a.remove()));
 
-/* ---------- GARCH(1,1) Monte Carlo hero ---------- */
+/* ---------- GARCH(1,1) Monte Carlo hero, always in motion ---------- */
+/* Every path is driven by N(0,1) shocks. The shocks rotate slowly between two
+   independent draws, z = Z0·cos θ + Z1·sin θ, so each one stays exactly N(0,1)
+   and every frame is still a valid GARCH(1,1) simulation, it just moves. */
 const cv = document.getElementById('sim'), ctx = cv.getContext('2d');
-const N = 150, T = 160, omega = 1e-5;
-let alpha = 0.09, beta = 0.89;
+const N = 150, T = 160, omega = 1e-5, alpha = 0.09, beta = 0.89, PERIOD = 7000;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let paths = [], q = [], progress = 1, W = 0, H = 0, raf;
+let Z0, Z1, theta = 0, paths = [], q = [], progress = 1, W = 0, H = 0, spreadS = 0, visible = true, last = 0;
 const accent = () => getComputedStyle(root).getPropertyValue('--accent').trim();
-const muted = () => getComputedStyle(root).getPropertyValue('--muted').trim();
 const randn = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random();
   return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v); };
+const shocks = () => Array.from({length: N}, () => Float64Array.from({length: T}, randn));
 
 function simulate(){
-  const s0 = omega / Math.max(1e-3, 1 - alpha - beta);
-  paths = Array.from({length: N}, () => {
-    let s2 = s0, e = 0, x = 0; const p = [0];
-    for (let t = 1; t < T; t++){ s2 = omega + alpha*e*e + beta*s2; e = Math.sqrt(s2)*randn(); x += e; p.push(x); }
+  const s0 = omega / (1 - alpha - beta), c = Math.cos(theta), s = Math.sin(theta);
+  paths = Z0.map((z0, i) => {
+    const z1 = Z1[i], p = new Float64Array(T); let s2 = s0, e = 0, x = 0;
+    for (let t = 1; t < T; t++){ s2 = omega + alpha*e*e + beta*s2; e = Math.sqrt(s2)*(c*z0[t] + s*z1[t]); x += e; p[t] = x; }
     return p;
   });
-  q = [];
+  q = []; const col = new Float64Array(N);
   for (let t = 0; t < T; t++){
-    const c = paths.map(p => p[t]).sort((a,b) => a-b), at = f => c[Math.floor(f*(N-1))];
-    q.push([at(.05), at(.5), at(.95)]);
+    for (let i = 0; i < N; i++) col[i] = paths[i][t];
+    col.sort(); q.push([col[Math.floor(.05*(N-1))], col[Math.floor(.5*(N-1))], col[Math.floor(.95*(N-1))]]);
   }
+  const spread = Math.max(1e-9, ...q.map(o => Math.max(-o[0], o[2])));
+  spreadS = spreadS ? spreadS*0.96 + spread*0.04 : spread;   // smoothed, so the scale doesn't jump
 }
 function resize(){
   const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
   W = r.width; H = r.height; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0); draw();
 }
-const X0 = () => W*0.02, XW = () => W*0.96;
-function scale(){
-  const spread = Math.max(1e-9, ...q.map(o => Math.max(-o[0], o[2])));
-  return v => H*0.5 - v*(H*0.42)/spread;
-}
 function draw(){
   if (!W || !q.length) return;
   ctx.clearRect(0,0,W,H);
-  const acc = accent(), Y = scale(), X = t => X0() + XW()*t/(T-1);
+  const acc = accent(), X = t => W*0.02 + W*0.96*t/(T-1), Y = v => H*0.5 - v*(H*0.42)/spreadS;
   const upto = Math.max(1, Math.floor(progress*(T-1)));
   ctx.strokeStyle = acc; ctx.lineWidth = 1; ctx.globalAlpha = 0.045;
   for (const p of paths){ ctx.beginPath(); ctx.moveTo(X(0), Y(0)); for (let t = 1; t <= upto; t++) ctx.lineTo(X(t), Y(p[t])); ctx.stroke(); }
@@ -222,30 +258,22 @@ function draw(){
   for (let t = 1; t <= upto; t++) ctx.lineTo(X(t), Y(q[t][1]));
   ctx.stroke(); ctx.globalAlpha = 1;
 }
-
+function frame(now){
+  requestAnimationFrame(frame);
+  if (!visible || now - last < 33) return;            // ~30 fps, paused when the hero is off screen
+  const dt = last ? Math.min(100, now - last) : 16; last = now;
+  theta += dt / PERIOD * (Math.PI/2);
+  if (theta >= Math.PI/2){ Z0 = Z1; Z1 = shocks(); theta -= Math.PI/2; }
+  progress = Math.min(1, progress + dt/1100);
+  simulate(); draw();
+}
 function resample(){
-  cancelAnimationFrame(raf); simulate(); drawRail();
-  if (reduce) { progress = 1; draw(); return; }
-  progress = 0;
-  (function step(){ progress = Math.min(1, progress + 0.015); draw(); if (progress < 1) raf = requestAnimationFrame(step); })();
+  Z0 = shocks(); Z1 = shocks(); theta = 0; spreadS = 0;
+  simulate(); drawRail();
+  progress = reduce ? 1 : 0; draw();
 }
 cv.addEventListener('click', resample);
-
-/* α, β sliders (kept stationary: α + β ≤ 0.99) */
-const ra = document.getElementById('ra'), rb = document.getElementById('rb');
-function setParams(changed){
-  alpha = +ra.value; beta = +rb.value;
-  if (alpha + beta > 0.99){ if (changed === ra){ beta = +(0.99 - alpha).toFixed(2); rb.value = beta; } else { alpha = +(0.99 - beta).toFixed(2); ra.value = alpha; } }
-  document.getElementById('oa').value = alpha.toFixed(2); document.getElementById('ob').value = beta.toFixed(2);
-  cancelAnimationFrame(raf); simulate(); progress = 1; draw(); drawRail();
-}
-ra.addEventListener('input', () => setParams(ra));
-rb.addEventListener('input', () => setParams(rb));
-const tunebtn = document.getElementById('tunebtn');
-tunebtn.onclick = () => {
-  const open = document.getElementById('tune').classList.toggle('open');
-  tunebtn.textContent = open ? 'close' : 'tune α, β'; tunebtn.setAttribute('aria-expanded', open);
-};
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; last = 0; }).observe(cv);
 
 /* ---------- scroll: one sample path drawn down the left margin ---------- */
 const rail = document.getElementById('rail'), rctx = rail.getContext('2d');
@@ -278,7 +306,8 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 addEventListener('resize', () => { resize(); drawRail(); });
-simulate(); resize(); resample();
+resample(); resize();
+if (!reduce) requestAnimationFrame(frame);
 </script>
 </body>
 </html>
