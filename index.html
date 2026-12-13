@@ -86,7 +86,7 @@ footer a{color:var(--accent)}
   <button class="toggle" id="themebtn" aria-label="Toggle light/dark theme">◐</button>
   <div class="wrap">
     <!-- Photo: put photo.jpg in this folder. Until then the initials are shown. -->
-    <div class="photo"><span>DC</span><img src="photo.jpg" alt="Damjan Crnković" onerror="this.remove()"></div>
+    <div class="photo"><span aria-hidden="true">DC</span><img src="photo.jpg" alt="Damjan Crnković" onerror="this.remove()"></div>
     <div>
       <h1>Damjan Crnković</h1>
       <p class="lede">Data Science MSc student at FER Zagreb. I work on statistical machine learning and time-series forecasting, mostly with financial and economic data.</p>
@@ -94,7 +94,7 @@ footer a{color:var(--accent)}
         <a href="mailto:damjan.crnkovic05@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/damjan-crnkovic" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/damjancrnkovic" target="_blank" rel="noopener">GitHub</a>
-        <a class="cvlink" href="cv.pdf" target="_blank" rel="noopener">CV</a>
+        <a class="cvlink" href="cv.pdf" target="_blank" rel="noopener" hidden>CV</a>
       </div>
     </div>
   </div>
@@ -210,8 +210,7 @@ document.getElementById('themebtn').onclick = () => {
 };
 
 /* CV link: hidden until cv.pdf exists */
-fetch('cv.pdf', {method:'HEAD'}).then(r => { if (!r.ok) throw 0; })
-  .catch(() => document.querySelectorAll('.cvlink').forEach(a => a.remove()));
+fetch('cv.pdf', {method:'HEAD'}).then(r => { if (r.ok) document.querySelectorAll('.cvlink').forEach(a => a.hidden = false); }).catch(() => {});
 
 /* ---------- GARCH(1,1) Monte Carlo hero, always in motion ---------- */
 /* Every path is driven by N(0,1) shocks. The shocks rotate slowly between two
